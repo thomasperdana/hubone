@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find answers to frequently asked questions about HubOne's business platform including features, pricing, communication tools, scheduling, payments, and more.">
+    <meta name="keywords" content="HubOne, FAQ, business tools, email, SMS, scheduling, payments, automation, CRM">
+    <meta name="author" content="HubOne">
+    <title>HubOne - Frequently Asked Questions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --text-primary: #ccd6f6;
+            --text-secondary: #8892b0;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f, #0c1d36, #112240);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #64ffda, #4fc3f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .faq-category {
+            background: rgba(17, 34, 64, 0.7);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .faq-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.9);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+        }
+
+        .faq-category h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-category h2 i {
+            font-size: 1.4rem;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 15px;
+            background: rgba(100, 255, 218, 0.05);
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 15px;
+            max-height: 500px;
+        }
+
+        .faq-answer ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(136, 146, 176, 0.2);
+            margin-top: 20px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            z-index: 10;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-category {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 30px 10px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .faq-category {
+                padding: 15px;
+            }
+            
+            .faq-question {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HubOne Frequently Asked Questions</h1>
+            <p>Find answers to common questions about our business platform and services</p>
+        </header>
+
+        <div class="faq-container">
+            <!-- General Questions -->
+            <div class="faq-category">
+                <h2><i class="fas fa-question-circle"></i> General Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What features are included in the platform?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The platform includes a comprehensive suite of business tools:</p>
+                        <ul>
+                            <li>Unified Email & SMS inbox</li>
+                            <li>Contact Management system</li>
+                            <li>Scheduling capabilities</li>
+                            <li>Payment processing</li>
+                            <li>Automation tools</li>
+                            <li>Personal Service support</li>
+                            <li>Growth consultation & Marketing help</li>
+                        </ul>
+                        <p>All features are included in your subscription with no additional fees.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is there any setup fee or hidden costs?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, all listed features are included in your plan. There are no hidden fees or additional charges for accessing any of the core functionality.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Communication & Inbox -->
+            <div class="faq-category">
+                <h2><i class="fas fa-inbox"></i> Communication & Inbox</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the Unified Email & SMS inbox?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The unified inbox combines all your email and SMS communications in one central location, allowing you to manage all customer interactions from a single interface without switching between different platforms.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I respond to both emails and SMS from the same interface?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the unified inbox allows you to respond to both emails and SMS messages from the same dashboard, streamlining your communication workflow.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Does the platform support multiple email accounts?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The platform supports unified management of communications, though specific details about multiple email account integration should be confirmed during setup.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact & Customer Management -->
+            <div class="faq-category">
+                <h2><i class="fas fa-users"></i> Contact & Customer Management</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What does Contact Management include?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Contact Management provides tools to organize, track, and manage all your customer and prospect information, including contact details, interaction history, and customer preferences.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I import my existing contacts?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the platform typically supports contact import functionality to help you migrate your existing customer database seamlessly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Does it integrate with my current CRM?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Contact management is built into the platform. Integration capabilities with external CRMs should be discussed during your consultation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scheduling -->
+            <div class="faq-category">
+                <h2><i class="fas fa-calendar-alt"></i> Scheduling</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What scheduling features are available?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The scheduling system allows customers to book appointments automatically, manages your calendar, sends reminders, and handles rescheduling requests without manual intervention.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can clients book appointments 24/7?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the automated scheduling system works around the clock, allowing clients to book available time slots even when you're not actively managing your calendar.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Does it sync with my existing calendar?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The platform includes calendar management, though specific integration with external calendars (Google Calendar, Outlook, etc.) should be confirmed during setup.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payments -->
+            <div class="faq-category">
+                <h2><i class="fas fa-credit-card"></i> Payments</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What payment methods are supported?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The payment system is included in the platform, supporting various payment methods. Specific supported payment types and processing details will be covered during your onboarding.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are there transaction fees?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Payment processing is included as a feature. Any potential transaction fees or processing costs should be clarified during your consultation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I set up recurring payments?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The payment system typically supports various payment structures including one-time and recurring payments, depending on your business needs.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Automation -->
+            <div class="faq-category">
+                <h2><i class="fas fa-cogs"></i> Automation</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What can be automated?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The automation tools can handle various business processes including:</p>
+                        <ul>
+                            <li>Follow-up messages</li>
+                            <li>Appointment reminders</li>
+                            <li>Customer onboarding sequences</li>
+                            <li>Marketing campaigns</li>
+                            <li>Lead nurturing workflows</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How difficult is it to set up automation?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The platform is designed to be user-friendly with intuitive automation setup. Additionally, you receive personal service support to help configure automations that match your business needs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I customize the automated messages?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, automation tools typically allow customization of messages, timing, and triggers to match your brand voice and business requirements.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Support & Services -->
+            <div class="faq-category">
+                <h2><i class="fas fa-headset"></i> Support & Services</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is Personal Service?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Personal Service means you receive dedicated human support to help you maximize the platform's potential, including setup assistance, strategy guidance, and ongoing optimization support.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What does Growth consultation & Marketing help include?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>This service provides expert guidance on:</p>
+                        <ul>
+                            <li>Business growth strategies</li>
+                            <li>Marketing campaign optimization</li>
+                            <li>Best practices implementation</li>
+                            <li>Performance analysis and recommendations</li>
+                            <li>Ongoing consultation to scale your business</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I access support?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Personal service and consultation support are included features. You'll receive information about accessing these services during your onboarding process.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Getting Started -->
+            <div class="faq-category">
+                <h2><i class="fas fa-rocket"></i> Getting Started</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How quickly can I get started?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The platform is designed for quick deployment. With included personal service support, you can typically begin using core features shortly after signup, with full optimization happening over your first few weeks.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do I need technical expertise?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No technical expertise is required. The platform is built for business owners, not developers. Plus, personal service support is included to help with any setup or configuration needs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What if I need help after setup?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ongoing personal service support is included in your plan, ensuring you always have access to help when needed.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I upgrade or modify my service?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Service modifications and upgrades can typically be discussed with your dedicated support team as your business grows and needs evolve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 HubOne. All rights reserved. | Designed with ❤️ for your business success</p>
+        </footer>
+    </div>
+    
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isActive = answer.classList.contains('active');
+                    
+                    // Close all open FAQs
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('active');
+                    });
+                    
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    
+                    // Toggle current FAQ
+                    if (!isActive) {
+                        answer.classList.add('active');
+                        question.classList.add('active');
+                    }
+                });
+            });
+            
+            // Back to top button
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
